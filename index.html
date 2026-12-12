@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#4e3121" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="بطاقة الولاء" />
   <title>بطاقة الولاء الكلاسيكية</title>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
   <style>
@@ -95,8 +99,10 @@
       border: 1px solid rgba(78, 49, 33, 0.1);
       padding: 9px 14px;
       border-radius: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 12px;
       font-size: 0.88rem;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .member-name {
@@ -119,6 +125,38 @@
       font-family: 'Playfair Display', serif;
       color: var(--roast);
       letter-spacing: 0.5px;
+    }
+
+    /* شارة ستريك الصباح */
+    .streak-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--paper-light);
+      border: 1px solid rgba(78, 49, 33, 0.14);
+      border-radius: 12px;
+      padding: 8px 13px;
+      margin-bottom: 16px;
+      font-size: 0.84rem;
+      gap: 8px;
+    }
+
+    .streak-fire {
+      font-weight: 700;
+      color: var(--espresso);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .streak-badge {
+      background: rgba(184, 137, 40, 0.16);
+      color: var(--espresso);
+      border: 1px solid rgba(184, 137, 40, 0.35);
+      padding: 2px 9px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 700;
     }
 
     .grid-caption {
@@ -212,6 +250,29 @@
       color: var(--roast);
       font-size: 1.45rem;
       padding: 0 4px;
+    }
+
+    .pwa-btn {
+      width: 100%;
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(78, 49, 33, 0.25);
+      background: var(--paper-light);
+      color: var(--espresso);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .pwa-btn:hover {
+      background: #efe6d8;
+    }
+
+    .pwa-btn:active {
+      transform: scale(0.98);
     }
 
     .form-group {
@@ -314,6 +375,60 @@
     }
 
     /* =================================================
+       قفل الكاشير برمز PIN
+       ================================================= */
+    .pin-box {
+      width: 100%;
+      max-width: 360px;
+      background: var(--paper);
+      border-radius: 24px;
+      padding: 26px 22px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+      text-align: center;
+    }
+
+    .pin-display {
+      letter-spacing: 10px;
+      font-size: 1.6rem;
+      text-align: center;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .pin-keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .pin-key {
+      padding: 13px;
+      border-radius: 12px;
+      border: 1px solid rgba(78, 49, 33, 0.2);
+      background: var(--paper-light);
+      color: var(--espresso);
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .pin-key:active {
+      transform: scale(0.96);
+      background: #e7dccb;
+    }
+
+    .pin-error {
+      color: #a12b2b;
+      font-size: 0.86rem;
+      font-weight: 700;
+      min-height: 22px;
+      margin-bottom: 8px;
+    }
+
+    /* =================================================
        لوحة تحكم الكاشير
        ================================================= */
     .cashier-desk {
@@ -332,6 +447,26 @@
       border-bottom: 1.5px solid rgba(78, 49, 33, 0.15);
       padding-bottom: 15px;
       margin-bottom: 18px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .desk-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lock-btn {
+      padding: 7px 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(78, 49, 33, 0.25);
+      background: var(--paper-light);
+      color: var(--espresso);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     .guest-card {
@@ -364,6 +499,17 @@
       font-weight: 600;
     }
 
+    .streak-pill {
+      display: inline-block;
+      background: rgba(184, 137, 40, 0.18);
+      color: var(--espresso);
+      font-size: 0.78rem;
+      padding: 2px 9px;
+      border-radius: 20px;
+      margin-right: 6px;
+      font-weight: 700;
+    }
+
     .action-btn {
       padding: 10px 18px;
       border: none;
@@ -385,6 +531,28 @@
       color: #fff;
     }
 
+    /* نافذة إرشادات آيفون للـ PWA */
+    .ios-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: rgba(20, 26, 29, 0.65);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 18px;
+    }
+
+    .ios-modal-card {
+      width: 100%;
+      max-width: 370px;
+      background: var(--paper);
+      border-radius: 22px;
+      padding: 22px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -393,6 +561,19 @@
   <!-- الشاشة السكرية والبخار الكثيف -->
   <div id="steam-curtain">
     <div class="steam-caption">تُحضّر قهوتك الآن...</div>
+  </div>
+
+  <!-- نافذة إرشاد آيفون لإضافة البطاقة للشاشة الرئيسية -->
+  <div id="ios-install-modal" class="ios-modal hidden" onclick="closeIosModal(event)">
+    <div class="ios-modal-card">
+      <h3 style="font-family: 'Amiri', serif; font-size: 1.65rem; margin-bottom: 10px;">تثبيت البطاقة على الآيفون</h3>
+      <p style="font-size: 0.9rem; color: var(--roast); line-height: 1.7; margin-bottom: 16px;">
+        1. اضغط على زر المشاركة <strong>(⬆️ Share)</strong> في أسفل متصفح Safari.<br>
+        2. اختر <strong>إضافة إلى الصفحة الرئيسية (Add to Home Screen)</strong>.<br>
+        3. اضغط <strong>إضافة</strong> لتظهر البطاقة كأيقونة مستقلة.
+      </p>
+      <button class="btn-espresso" onclick="document.getElementById('ios-install-modal').classList.add('hidden')">فهمت</button>
+    </div>
   </div>
 
   <!-- ============================================
@@ -447,6 +628,12 @@
         <div class="member-phone" id="ui-phone">---</div>
       </div>
 
+      <!-- ستريك الصباح -->
+      <div class="streak-box" id="ui-streak-box">
+        <div class="streak-fire" id="ui-streak-count">☕ بداية ستريك الصباح</div>
+        <div class="streak-badge" id="ui-streak-badge">ضيف جديد</div>
+      </div>
+
       <div class="grid-caption">BUY 7 GET 1 FREE</div>
 
       <div class="cups-matrix" id="cups-grid"></div>
@@ -455,10 +642,43 @@
         باقي لك <span>7</span> أكواب للوصول للكوب المجاني
       </div>
     </div>
+
+    <!-- زر حفظ البطاقة كتطبيق (PWA) -->
+    <button id="pwa-install-btn" class="pwa-btn" onclick="installPwaApp()">
+      📲 أضف البطاقة إلى الشاشة الرئيسية
+    </button>
   </div>
 
   <!-- ============================================
-       2. لوحة تحكم الكاشير
+       2. شاشة قفل الكاشير برمز PIN
+       ============================================ -->
+  <div id="pin-section" class="pin-box hidden">
+    <h2 style="font-family: 'Amiri', serif; font-size: 1.85rem; margin-bottom: 6px;">دخول الكاشير</h2>
+    <p style="font-size: 0.88rem; color: var(--roast); margin-bottom: 14px;">أدخل رمز PIN المكوّن من 4 أرقام لفتح السجل</p>
+
+    <input id="pin-input" class="classic-input pin-display" type="password" inputmode="numeric" maxlength="4" placeholder="••••" />
+    <div id="pin-error" class="pin-error"></div>
+
+    <div class="pin-keypad">
+      <button type="button" class="pin-key" onclick="pressPin('1')">1</button>
+      <button type="button" class="pin-key" onclick="pressPin('2')">2</button>
+      <button type="button" class="pin-key" onclick="pressPin('3')">3</button>
+      <button type="button" class="pin-key" onclick="pressPin('4')">4</button>
+      <button type="button" class="pin-key" onclick="pressPin('5')">5</button>
+      <button type="button" class="pin-key" onclick="pressPin('6')">6</button>
+      <button type="button" class="pin-key" onclick="pressPin('7')">7</button>
+      <button type="button" class="pin-key" onclick="pressPin('8')">8</button>
+      <button type="button" class="pin-key" onclick="pressPin('9')">9</button>
+      <button type="button" class="pin-key" onclick="clearPin()">مسح</button>
+      <button type="button" class="pin-key" onclick="pressPin('0')">0</button>
+      <button type="button" class="pin-key" onclick="backspacePin()">⌫</button>
+    </div>
+
+    <button type="button" class="btn-espresso" onclick="verifyCashierPin()">فتح لوحة الكاشير</button>
+  </div>
+
+  <!-- ============================================
+       3. لوحة تحكم الكاشير
        ============================================ -->
   <div id="cashier-section" class="cashier-desk hidden">
     <div class="desk-header">
@@ -466,7 +686,10 @@
         <h2 style="font-family: 'Amiri', serif; font-size: 1.9rem;">سجل ضيوف المقهى</h2>
         <p style="font-size: 0.88rem; color: var(--roast);">الزبائن الذين يمسحون الكود الآن يظهرون في الأعلى تلقائياً</p>
       </div>
-      <div style="color: var(--green); font-weight: 700; font-size: 0.9rem;">● متصل لحظياً</div>
+      <div class="desk-controls">
+        <span style="color: var(--green); font-weight: 700; font-size: 0.9rem;">● متصل لحظياً</span>
+        <button type="button" class="lock-btn" onclick="lockCashier()">🔒 قفل</button>
+      </div>
     </div>
 
     <div id="guests-container">
@@ -482,12 +705,140 @@
       databaseURL: "https://cafe-loyalty-58611-default-rtdb.firebaseio.com/"
     };
 
+    // رمز PIN الافتراضي للكاشير (يمكن تغييره حسب الرغبة)
+    const CASHIER_PIN = "1234";
+    const PIN_SESSION_KEY = "syria_cafe_cashier_unlocked";
+
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
 
     const isCashier = new URLSearchParams(window.location.search).get("role") === "cashier";
     let audioCtx = null;
     let lastKnownCups = null;
+    let deferredInstallPrompt = null;
+    let cashierListenerAttached = false;
+
+    // إعداد PWA Manifest والأيقونة ديناميكياً دون الحاجة لملفات إضافية
+    (function setupDynamicPwa() {
+      const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="42" fill="#4e3121"/><circle cx="96" cy="96" r="64" fill="#ebe2d5"/><path d="M62 78 H122 L116 124 C115 133, 69 133, 68 124 Z" fill="#f5efe6" stroke="#4e3121" stroke-width="5"/><path d="M122 86 C138 86, 138 112, 119 112" fill="none" stroke="#4e3121" stroke-width="6" stroke-linecap="round"/><path d="M84 62 C80 50, 90 44, 85 34" fill="none" stroke="#7b4e34" stroke-width="4" stroke-linecap="round"/><path d="M102 60 C98 48, 108 42, 103 32" fill="none" stroke="#7b4e34" stroke-width="4" stroke-linecap="round"/></svg>`;
+      const iconUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(iconSvg);
+
+      let appleIcon = document.querySelector('link[rel="apple-touch-icon"]');
+      if (!appleIcon) {
+        appleIcon = document.createElement("link");
+        appleIcon.rel = "apple-touch-icon";
+        document.head.appendChild(appleIcon);
+      }
+      appleIcon.href = iconUrl;
+
+      const manifest = {
+        name: "بطاقة الولاء الكلاسيكية",
+        short_name: "بطاقة الولاء",
+        start_url: window.location.href.split("?")[0],
+        display: "standalone",
+        background_color: "#ebe2d5",
+        theme_color: "#4e3121",
+        icons: [
+          {
+            src: iconUrl,
+            sizes: "192x192",
+            type: "image/svg+xml",
+            purpose: "any maskable"
+          }
+        ]
+      };
+
+      const manifestBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+      const manifestUrl = URL.createObjectURL(manifestBlob);
+      const manifestLink = document.createElement("link");
+      manifestLink.rel = "manifest";
+      manifestLink.href = manifestUrl;
+      document.head.appendChild(manifestLink);
+    })();
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const btn = document.getElementById("pwa-install-btn");
+      if (btn) btn.textContent = "📲 ثبّت البطاقة كتطبيق على شاشتك";
+    });
+
+    window.installPwaApp = async function () {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        return;
+      }
+
+      const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      if (isIos) {
+        document.getElementById("ios-install-modal").classList.remove("hidden");
+      } else {
+        alert("لإضافة البطاقة إلى الشاشة الرئيسية: افتح قائمة المتصفح (⋮) واختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».");
+      }
+    };
+
+    window.closeIosModal = function (event) {
+      if (event.target.id === "ios-install-modal") {
+        event.currentTarget.classList.add("hidden");
+      }
+    };
+
+    // دوال حساب ستريك الصباح والألقاب
+    function getTodayDateString() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function getYesterdayDateString() {
+      const yesterday = new Date();
+      yesterday.setDate(yesterday.getDate() - 1);
+      const y = yesterday.getFullYear();
+      const m = String(yesterday.getMonth() + 1).padStart(2, "0");
+      const d = String(yesterday.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function getStreakTitle(streak) {
+      if (streak >= 7) return "أسطورة الكافيه 👑";
+      if (streak >= 5) return "مدمن إسبريسو ⚡";
+      if (streak >= 3) return "صديق الصباح ☀️";
+      return "ضيف الكافيه ☕";
+    }
+
+    function computeNextStreak(currentStreak, lastVisitDate) {
+      const today = getTodayDateString();
+      const yesterday = getYesterdayDateString();
+      const safeStreak = Number(currentStreak) || 0;
+
+      if (lastVisitDate === today) {
+        return { streakCount: Math.max(1, safeStreak), lastVisitDate: today };
+      }
+      if (lastVisitDate === yesterday) {
+        return { streakCount: Math.max(1, safeStreak) + 1, lastVisitDate: today };
+      }
+      return { streakCount: 1, lastVisitDate: today };
+    }
+
+    function renderStreakBadge(streakCount) {
+      const count = Number(streakCount) || 0;
+      const countEl = document.getElementById("ui-streak-count");
+      const badgeEl = document.getElementById("ui-streak-badge");
+      if (!countEl || !badgeEl) return;
+
+      if (count >= 3) {
+        countEl.textContent = `🔥 ستريك الصباح: ${count} ${count >= 7 ? "أيام متتالية" : "أيام"}`;
+      } else if (count > 0) {
+        countEl.textContent = `🔥 ستريك الصباح: ${count} ${count === 1 ? "يوم" : "أيام"}`;
+      } else {
+        countEl.textContent = "☕ ابدأ ستريك الصباح بزيارتك القادمة";
+      }
+      badgeEl.textContent = getStreakTitle(count);
+    }
 
     document.addEventListener("pointerdown", () => {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -648,6 +999,8 @@
         name,
         phone,
         cups: 0,
+        streakCount: 0,
+        lastVisitDate: "",
         lastSeen: Date.now()
       });
 
@@ -667,6 +1020,7 @@
 
         document.getElementById("ui-name").textContent = data.name;
         document.getElementById("ui-phone").textContent = data.phone;
+        renderStreakBadge(data.streakCount);
 
         if (lastKnownCups !== null && data.cups > lastKnownCups) {
           startSteamShow(data.cups);
@@ -677,8 +1031,55 @@
       });
     }
 
-    if (isCashier) {
+    // منطق قفل الكاشير برمز PIN
+    window.pressPin = function (digit) {
+      const input = document.getElementById("pin-input");
+      if (input.value.length < 4) {
+        input.value += digit;
+        document.getElementById("pin-error").textContent = "";
+      }
+      if (input.value.length === 4) {
+        verifyCashierPin();
+      }
+    };
+
+    window.clearPin = function () {
+      document.getElementById("pin-input").value = "";
+      document.getElementById("pin-error").textContent = "";
+    };
+
+    window.backspacePin = function () {
+      const input = document.getElementById("pin-input");
+      input.value = input.value.slice(0, -1);
+      document.getElementById("pin-error").textContent = "";
+    };
+
+    window.verifyCashierPin = function () {
+      const input = document.getElementById("pin-input");
+      const errEl = document.getElementById("pin-error");
+      if (input.value.trim() === CASHIER_PIN) {
+        sessionStorage.setItem(PIN_SESSION_KEY, "1");
+        document.getElementById("pin-section").classList.add("hidden");
+        showCashierDesk();
+      } else {
+        errEl.textContent = "رمز PIN غير صحيح، حاول مرة أخرى";
+        input.value = "";
+      }
+    };
+
+    window.lockCashier = function () {
+      sessionStorage.removeItem(PIN_SESSION_KEY);
+      document.getElementById("cashier-section").classList.add("hidden");
+      document.getElementById("pin-input").value = "";
+      document.getElementById("pin-error").textContent = "";
+      document.getElementById("pin-section").classList.remove("hidden");
+    };
+
+    function showCashierDesk() {
       document.getElementById("cashier-section").classList.remove("hidden");
+      if (cashierListenerAttached) return;
+      cashierListenerAttached = true;
+
       onValue(ref(db, "customers"), (snapshot) => {
         const container = document.getElementById("guests-container");
         const val = snapshot.val();
@@ -690,6 +1091,10 @@
         guests.forEach((g) => {
           const isArrived = (Date.now() - g.lastSeen) < 120000;
           const remaining = Math.max(0, 7 - g.cups);
+          const streak = Number(g.streakCount) || 0;
+          const streakText = streak > 0
+            ? `<span class="streak-pill">🔥 ${streak} ${streak === 1 ? "يوم" : "أيام"} • ${getStreakTitle(streak)}</span>`
+            : "";
 
           const card = document.createElement("div");
           card.className = `guest-card ${isArrived ? "arrived" : ""}`;
@@ -698,15 +1103,16 @@
               <div style="font-size: 1.08rem; font-weight: 700;">
                 ${g.name}
                 ${isArrived ? '<span class="live-pill">مسح الكود الآن</span>' : ''}
+                ${streakText}
               </div>
-              <div style="font-size: 0.88rem; color: var(--roast); margin-top: 2px;">
+              <div style="font-size: 0.88rem; color: var(--roast); margin-top: 4px;">
                 ${g.phone} &nbsp;|&nbsp; الرصيد: <strong>${g.cups} / 7</strong> (متبقي ${remaining})
               </div>
             </div>
             <div>
               ${g.cups < 7
-                ? `<button class="action-btn btn-add-cup" onclick="stampCup('${g.phone}', ${g.cups})">+ ختم كوب</button>`
-                : `<button class="action-btn btn-free-cup" onclick="claimFreeCup('${g.phone}')">تسليم المجاني</button>`
+                ? `<button class="action-btn btn-add-cup" onclick="stampCup('${g.phone}', ${g.cups}, ${streak}, '${g.lastVisitDate || ""}')">+ ختم كوب</button>`
+                : `<button class="action-btn btn-free-cup" onclick="claimFreeCup('${g.phone}', ${streak}, '${g.lastVisitDate || ""}')">تسليم المجاني</button>`
               }
             </div>
           `;
@@ -715,17 +1121,31 @@
       });
     }
 
-    window.stampCup = function (phone, currentCups) {
+    if (isCashier) {
+      if (sessionStorage.getItem(PIN_SESSION_KEY) === "1") {
+        showCashierDesk();
+      } else {
+        document.getElementById("pin-section").classList.remove("hidden");
+      }
+    }
+
+    window.stampCup = function (phone, currentCups, currentStreak = 0, lastVisitDate = "") {
+      const nextStreak = computeNextStreak(currentStreak, lastVisitDate);
       update(ref(db, "customers/" + phone), {
         cups: currentCups + 1,
+        streakCount: nextStreak.streakCount,
+        lastVisitDate: nextStreak.lastVisitDate,
         lastSeen: Date.now()
       });
     };
 
-    window.claimFreeCup = function (phone) {
+    window.claimFreeCup = function (phone, currentStreak = 0, lastVisitDate = "") {
       if (confirm("هل تم تسليم الكوب المجاني للضيف؟ سيتم تصفير البطاقة لبدء دورة جديدة.")) {
+        const nextStreak = computeNextStreak(currentStreak, lastVisitDate);
         update(ref(db, "customers/" + phone), {
           cups: 0,
+          streakCount: nextStreak.streakCount,
+          lastVisitDate: nextStreak.lastVisitDate,
           lastSeen: Date.now()
         });
       }
