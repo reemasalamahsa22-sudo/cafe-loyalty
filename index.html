@@ -785,7 +785,7 @@
       }
     };
 
-    // دوال حساب ستريك الصباح والألقاب
+    // دوال حساب ستريك الصباح والألقاب (سماحية يومين بدون ختم)
     function getTodayDateString() {
       const now = new Date();
       const y = now.getFullYear();
@@ -794,13 +794,14 @@
       return `${y}-${m}-${d}`;
     }
 
-    function getYesterdayDateString() {
-      const yesterday = new Date();
-      yesterday.setDate(yesterday.getDate() - 1);
-      const y = yesterday.getFullYear();
-      const m = String(yesterday.getMonth() + 1).padStart(2, "0");
-      const d = String(yesterday.getDate()).padStart(2, "0");
-      return `${y}-${m}-${d}`;
+    function getDaysDifference(lastVisitDate) {
+      if (!lastVisitDate) return null;
+      const [y, m, d] = lastVisitDate.split("-").map(Number);
+      if (!y || !m || !d) return null;
+      const last = new Date(y, m - 1, d);
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      return Math.round((today - last) / (1000 * 60 * 60 * 24));
     }
 
     function getStreakTitle(streak) {
@@ -812,23 +813,26 @@
 
     function computeNextStreak(currentStreak, lastVisitDate) {
       const today = getTodayDateString();
-      const yesterday = getYesterdayDateString();
       const safeStreak = Number(currentStreak) || 0;
+      const diffDays = getDaysDifference(lastVisitDate);
 
-      if (lastVisitDate === today) {
+      if (diffDays === 0) {
         return { streakCount: Math.max(1, safeStreak), lastVisitDate: today };
       }
-      if (lastVisitDate === yesterday) {
+      if (diffDays !== null && diffDays <= 2) {
         return { streakCount: Math.max(1, safeStreak) + 1, lastVisitDate: today };
       }
       return { streakCount: 1, lastVisitDate: today };
     }
 
-    function renderStreakBadge(streakCount) {
-      const count = Number(streakCount) || 0;
+    function renderStreakBadge(streakCount, lastVisitDate = "") {
       const countEl = document.getElementById("ui-streak-count");
       const badgeEl = document.getElementById("ui-streak-badge");
       if (!countEl || !badgeEl) return;
+
+      const diffDays = getDaysDifference(lastVisitDate);
+      const isExpired = diffDays !== null && diffDays > 2;
+      const count = isExpired ? 0 : (Number(streakCount) || 0);
 
       if (count >= 3) {
         countEl.textContent = `🔥 ستريك الصباح: ${count} ${count >= 7 ? "أيام متتالية" : "أيام"}`;
@@ -1020,7 +1024,7 @@
 
         document.getElementById("ui-name").textContent = data.name;
         document.getElementById("ui-phone").textContent = data.phone;
-        renderStreakBadge(data.streakCount);
+        renderStreakBadge(data.streakCount, data.lastVisitDate);
 
         if (lastKnownCups !== null && data.cups > lastKnownCups) {
           startSteamShow(data.cups);
@@ -1091,7 +1095,8 @@
         guests.forEach((g) => {
           const isArrived = (Date.now() - g.lastSeen) < 120000;
           const remaining = Math.max(0, 7 - g.cups);
-          const streak = Number(g.streakCount) || 0;
+          const diffDays = getDaysDifference(g.lastVisitDate || "");
+          const streak = (diffDays !== null && diffDays > 2) ? 0 : (Number(g.streakCount) || 0);
           const streakText = streak > 0
             ? `<span class="streak-pill">🔥 ${streak} ${streak === 1 ? "يوم" : "أيام"} • ${getStreakTitle(streak)}</span>`
             : "";
