@@ -754,6 +754,7 @@
 
     const CASHIER_PIN = "1234";
     const PIN_SESSION_KEY = "syria_cafe_cashier_unlocked";
+    const MEMBER_STORAGE_KEY = "syria_cafe_member";
 
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
@@ -765,6 +766,12 @@
     let cashierListenerAttached = false;
     let isSoundPlaying = false;
     let wantsAutoPlay = false;
+
+    function showRegisterForm() {
+      lastKnownCups = null;
+      document.getElementById("card-panel").classList.add("hidden");
+      document.getElementById("register-panel").classList.remove("hidden");
+    }
 
     // إعداد PWA Manifest والأيقونة ديناميكياً
     (function setupDynamicPwa() {
@@ -1056,9 +1063,9 @@
       // تشغيل الشاشة السكرية والبخار فور فتح الرابط من الـ QR Code
       startSteamShow(null);
 
-      const savedPhone = localStorage.getItem("syria_cafe_member");
+      const savedPhone = localStorage.getItem(MEMBER_STORAGE_KEY);
       if (!savedPhone) {
-        document.getElementById("register-panel").classList.remove("hidden");
+        showRegisterForm();
       } else {
         openMemberCard(savedPhone);
       }
@@ -1075,7 +1082,7 @@
       await ensureAudioReady();
       triggerCoffeeMachineAudio();
 
-      localStorage.setItem("syria_cafe_member", phone);
+      localStorage.setItem(MEMBER_STORAGE_KEY, phone);
       await set(ref(db, "customers/" + phone), {
         name,
         phone,
@@ -1093,12 +1100,18 @@
       document.getElementById("card-panel").classList.remove("hidden");
       const userRef = ref(db, "customers/" + phone);
 
-      update(userRef, { lastSeen: Date.now() });
+      update(userRef, { lastSeen: Date.now() }).catch(() => {});
 
       onValue(userRef, (snapshot) => {
         const data = snapshot.val();
-        if (!data) return;
+        if (!data) {
+          localStorage.removeItem(MEMBER_STORAGE_KEY);
+          showRegisterForm();
+          return;
+        }
 
+        document.getElementById("register-panel").classList.add("hidden");
+        document.getElementById("card-panel").classList.remove("hidden");
         document.getElementById("ui-name").textContent = data.name;
         document.getElementById("ui-phone").textContent = data.phone;
         renderStreakBadge(data.streakCount, data.lastVisitDate);
