@@ -3,22 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#4e3121" />
+  <meta name="theme-color" content="#7d522b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="بطاقة الولاء" />
-  <title>بطاقة الولاء الكلاسيكية</title>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <meta name="apple-mobile-web-app-title" content="خُمره | KUMRAH" />
+  <title>خُمره | KUMRAH — بطاقة الولاء</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-slate: #3b4b52;
-      --paper: #ebe2d5;
-      --paper-light: #f5efe6;
-      --espresso: #4e3121;
-      --roast: #7b4e34;
-      --latte: #b9997b;
-      --gold: #b88928;
-      --green: #2c6e49;
+      --bg-slate: #2c2219;
+      --paper: #7d522b;
+      --paper-light: #946338;
+      --espresso: #f4ebd9;
+      --roast: #e5d4b7;
+      --latte: #cbb28b;
+      --gold: #e6b84c;
+      --green: #69c48c;
+      --ink-dark: #462b14;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -26,7 +27,7 @@
     body {
       font-family: 'Cairo', sans-serif;
       background-color: var(--bg-slate);
-      background-image: radial-gradient(circle at center, #4b5d66 0%, #2b373d 100%);
+      background-image: radial-gradient(circle at center, #3f3023 0%, #1d1610 100%);
       min-height: 100vh;
       display: flex;
       justify-content: center;
@@ -40,11 +41,13 @@
       width: 100%;
       max-width: 430px;
       background-color: var(--paper);
-      background-image: url("data:image/svg+xml,%3Csvg width='140' height='140' viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%234e3121' stroke-opacity='0.06' stroke-width='1.5'%3E%3Cellipse cx='35' cy='35' rx='10' ry='14' transform='rotate(-25 35 35)'/%3E%3Cpath d='M30 24 Q36 35 40 46'/%3E%3Cpath d='M90 85 h26 l-3 32 h-20 z'/%3E%3Cpath d='M87 81 h32 v4 h-32 z'/%3E%3Ccircle cx='105' cy='30' r='14'/%3E%3Cpath d='M25 105 c0 12 22 12 22 0 v-12 h-22 z'/%3E%3C/g%3E%3C/svg%3E");
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(244, 235, 217, 0.14), transparent 65%),
+        url("data:image/svg+xml,%3Csvg width='140' height='140' viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23f4ebd9' stroke-opacity='0.07' stroke-width='1.5'%3E%3Cellipse cx='35' cy='35' rx='10' ry='14' transform='rotate(-25 35 35)'/%3E%3Cpath d='M30 24 Q36 35 40 46'/%3E%3Cpath d='M90 85 h26 l-3 32 h-20 z'/%3E%3Cpath d='M87 81 h32 v4 h-32 z'/%3E%3Ccircle cx='105' cy='30' r='14'/%3E%3Cpath d='M25 105 c0 12 22 12 22 0 v-12 h-22 z'/%3E%3C/g%3E%3C/svg%3E");
       border-radius: 26px;
       padding: 26px 22px;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45), inset 0 0 40px rgba(78, 49, 33, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.4);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55), inset 0 0 35px rgba(244, 235, 217, 0.08);
+      border: 1px solid rgba(244, 235, 217, 0.25);
       position: relative;
       overflow: hidden;
     }
@@ -54,8 +57,9 @@
       justify-content: space-between;
       align-items: center;
       padding-bottom: 18px;
-      border-bottom: 1px solid rgba(78, 49, 33, 0.14);
+      border-bottom: 1px solid rgba(244, 235, 217, 0.2);
       margin-bottom: 18px;
+      gap: 12px;
     }
 
     .brand-titles { text-align: right; }
@@ -63,7 +67,7 @@
     .brand-titles .en-tag {
       font-family: 'Playfair Display', serif;
       font-size: 0.78rem;
-      letter-spacing: 2.5px;
+      letter-spacing: 3px;
       color: var(--roast);
       text-transform: uppercase;
       display: block;
@@ -72,31 +76,44 @@
 
     .brand-titles h1 {
       font-family: 'Amiri', serif;
-      font-size: 2.15rem;
+      font-size: 2.25rem;
       line-height: 1.05;
       color: var(--espresso);
       font-weight: 700;
     }
 
     .brand-titles p {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--roast);
       margin-top: 6px;
       font-weight: 600;
     }
 
-    .illustration-cup {
-      width: 105px;
-      height: 95px;
+    .kumrah-logo-badge {
+      width: 108px;
+      height: 104px;
       flex-shrink: 0;
+      background: rgba(244, 235, 217, 0.08);
+      border: 1px solid rgba(244, 235, 217, 0.22);
+      border-radius: 18px;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.16);
+    }
+
+    .kumrah-logo-badge svg {
+      width: 100%;
+      height: 100%;
     }
 
     .member-strip {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(78, 49, 33, 0.06);
-      border: 1px solid rgba(78, 49, 33, 0.1);
+      background: rgba(244, 235, 217, 0.09);
+      border: 1px solid rgba(244, 235, 217, 0.16);
       padding: 9px 14px;
       border-radius: 12px;
       margin-bottom: 12px;
@@ -118,7 +135,7 @@
       height: 8px;
       background: var(--green);
       border-radius: 50%;
-      box-shadow: 0 0 0 3px rgba(44, 110, 73, 0.2);
+      box-shadow: 0 0 0 3px rgba(105, 196, 140, 0.25);
     }
 
     .member-phone {
@@ -132,8 +149,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: var(--paper-light);
-      border: 1px solid rgba(78, 49, 33, 0.14);
+      background: rgba(244, 235, 217, 0.11);
+      border: 1px solid rgba(244, 235, 217, 0.2);
       border-radius: 12px;
       padding: 8px 13px;
       margin-bottom: 16px;
@@ -150,9 +167,9 @@
     }
 
     .streak-badge {
-      background: rgba(184, 137, 40, 0.16);
+      background: rgba(230, 184, 76, 0.2);
       color: var(--espresso);
-      border: 1px solid rgba(184, 137, 40, 0.35);
+      border: 1px solid rgba(230, 184, 76, 0.45);
       padding: 2px 9px;
       border-radius: 20px;
       font-size: 0.78rem;
@@ -163,7 +180,7 @@
       text-align: center;
       font-family: 'Playfair Display', serif;
       font-size: 0.95rem;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.8px;
       color: var(--espresso);
       margin-bottom: 12px;
       font-weight: 700;
@@ -210,11 +227,11 @@
     }
 
     .cup-item.stamped .cup-sleeve {
-      fill: var(--roast);
+      fill: var(--espresso);
     }
 
     .cup-item.stamped .cup-num-text {
-      fill: var(--paper-light);
+      fill: var(--ink-dark);
     }
 
     .cup-item.free-slot.unlocked .cup-sleeve {
@@ -222,7 +239,7 @@
     }
 
     .cup-item.free-slot.unlocked .cup-num-text {
-      fill: #ffffff;
+      fill: var(--ink-dark);
     }
 
     .cup-item.free-slot.unlocked {
@@ -230,16 +247,16 @@
     }
 
     @keyframes gentleGlow {
-      from { transform: scale(1); filter: drop-shadow(0 0 2px rgba(184, 137, 40, 0.3)); }
-      to { transform: scale(1.07); filter: drop-shadow(0 4px 10px rgba(184, 137, 40, 0.6)); }
+      from { transform: scale(1); filter: drop-shadow(0 0 2px rgba(230, 184, 76, 0.35)); }
+      to { transform: scale(1.07); filter: drop-shadow(0 4px 12px rgba(230, 184, 76, 0.65)); }
     }
 
     .progress-banner {
       text-align: center;
       padding: 12px 14px;
       border-radius: 14px;
-      background: rgba(78, 49, 33, 0.08);
-      border: 1px dashed rgba(78, 49, 33, 0.25);
+      background: rgba(244, 235, 217, 0.1);
+      border: 1px dashed rgba(244, 235, 217, 0.32);
       font-family: 'Amiri', serif;
       font-size: 1.25rem;
       color: var(--espresso);
@@ -247,7 +264,7 @@
     }
 
     .progress-banner span {
-      color: var(--roast);
+      color: var(--gold);
       font-size: 1.45rem;
       padding: 0 4px;
     }
@@ -257,8 +274,8 @@
       margin-top: 12px;
       padding: 10px 14px;
       border-radius: 12px;
-      border: 1px solid rgba(78, 49, 33, 0.25);
-      background: var(--paper-light);
+      border: 1px solid rgba(244, 235, 217, 0.28);
+      background: rgba(244, 235, 217, 0.12);
       color: var(--espresso);
       font-family: 'Cairo', sans-serif;
       font-size: 0.88rem;
@@ -268,7 +285,7 @@
     }
 
     .pwa-btn:hover {
-      background: #efe6d8;
+      background: rgba(244, 235, 217, 0.2);
     }
 
     .pwa-btn:active {
@@ -286,17 +303,22 @@
       width: 100%;
       padding: 13px 15px;
       border-radius: 12px;
-      border: 1.5px solid rgba(78, 49, 33, 0.22);
-      background: var(--paper-light);
+      border: 1.5px solid rgba(244, 235, 217, 0.28);
+      background: rgba(244, 235, 217, 0.12);
       font-family: 'Cairo', sans-serif;
       font-size: 0.98rem;
       color: var(--espresso);
       outline: none;
-      transition: border-color 0.25s;
+      transition: border-color 0.25s, background 0.25s;
+    }
+
+    .classic-input::placeholder {
+      color: rgba(244, 235, 217, 0.65);
     }
 
     .classic-input:focus {
       border-color: var(--espresso);
+      background: rgba(244, 235, 217, 0.18);
     }
 
     .btn-espresso {
@@ -305,12 +327,12 @@
       border: none;
       border-radius: 12px;
       background: var(--espresso);
-      color: var(--paper-light);
+      color: var(--ink-dark);
       font-family: 'Cairo', sans-serif;
       font-size: 1rem;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(78, 49, 33, 0.25);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
       transition: transform 0.15s, background 0.2s;
     }
 
@@ -355,7 +377,7 @@
       z-index: 10;
       font-family: 'Amiri', serif;
       font-size: 2.05rem;
-      color: var(--espresso);
+      color: #4e3121;
       text-align: center;
       padding: 0 24px;
       opacity: 0;
@@ -381,9 +403,10 @@
       width: 100%;
       max-width: 360px;
       background: var(--paper);
+      border: 1px solid rgba(244, 235, 217, 0.25);
       border-radius: 24px;
       padding: 26px 22px;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
       text-align: center;
     }
 
@@ -405,8 +428,8 @@
     .pin-key {
       padding: 13px;
       border-radius: 12px;
-      border: 1px solid rgba(78, 49, 33, 0.2);
-      background: var(--paper-light);
+      border: 1px solid rgba(244, 235, 217, 0.24);
+      background: rgba(244, 235, 217, 0.12);
       color: var(--espresso);
       font-family: 'Playfair Display', serif;
       font-size: 1.15rem;
@@ -417,11 +440,11 @@
 
     .pin-key:active {
       transform: scale(0.96);
-      background: #e7dccb;
+      background: rgba(244, 235, 217, 0.24);
     }
 
     .pin-error {
-      color: #a12b2b;
+      color: #ffd0c2;
       font-size: 0.86rem;
       font-weight: 700;
       min-height: 22px;
@@ -435,16 +458,17 @@
       width: 100%;
       max-width: 740px;
       background: var(--paper);
+      border: 1px solid rgba(244, 235, 217, 0.25);
       border-radius: 24px;
       padding: 26px;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
     }
 
     .desk-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1.5px solid rgba(78, 49, 33, 0.15);
+      border-bottom: 1.5px solid rgba(244, 235, 217, 0.2);
       padding-bottom: 15px;
       margin-bottom: 18px;
       gap: 12px;
@@ -460,8 +484,8 @@
     .lock-btn {
       padding: 7px 13px;
       border-radius: 10px;
-      border: 1px solid rgba(78, 49, 33, 0.25);
-      background: var(--paper-light);
+      border: 1px solid rgba(244, 235, 217, 0.28);
+      background: rgba(244, 235, 217, 0.14);
       color: var(--espresso);
       font-family: 'Cairo', sans-serif;
       font-size: 0.85rem;
@@ -470,8 +494,8 @@
     }
 
     .guest-card {
-      background: var(--paper-light);
-      border: 1px solid rgba(78, 49, 33, 0.16);
+      background: rgba(244, 235, 217, 0.1);
+      border: 1px solid rgba(244, 235, 217, 0.2);
       border-radius: 16px;
       padding: 15px 18px;
       margin-bottom: 12px;
@@ -485,12 +509,12 @@
 
     .guest-card.arrived {
       border: 2px solid var(--green);
-      background: #f3faf5;
-      box-shadow: 0 6px 20px rgba(44, 110, 73, 0.12);
+      background: rgba(105, 196, 140, 0.14);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
     }
 
     .live-pill {
-      background: var(--green);
+      background: #2c6e49;
       color: #fff;
       font-size: 0.74rem;
       padding: 3px 10px;
@@ -501,7 +525,7 @@
 
     .streak-pill {
       display: inline-block;
-      background: rgba(184, 137, 40, 0.18);
+      background: rgba(230, 184, 76, 0.22);
       color: var(--espresso);
       font-size: 0.78rem;
       padding: 2px 9px;
@@ -523,12 +547,12 @@
 
     .btn-add-cup {
       background: var(--espresso);
-      color: var(--paper-light);
+      color: var(--ink-dark);
     }
 
     .btn-free-cup {
       background: var(--gold);
-      color: #fff;
+      color: var(--ink-dark);
     }
 
     /* نافذة إرشادات آيفون للـ PWA */
@@ -536,7 +560,7 @@
       position: fixed;
       inset: 0;
       z-index: 10000;
-      background: rgba(20, 26, 29, 0.65);
+      background: rgba(20, 14, 9, 0.72);
       display: flex;
       justify-content: center;
       align-items: center;
@@ -547,10 +571,11 @@
       width: 100%;
       max-width: 370px;
       background: var(--paper);
+      border: 1px solid rgba(244, 235, 217, 0.28);
       border-radius: 22px;
       padding: 22px;
       text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
     }
 
     .hidden { display: none !important; }
@@ -566,51 +591,65 @@
   <!-- نافذة إرشاد آيفون لإضافة البطاقة للشاشة الرئيسية -->
   <div id="ios-install-modal" class="ios-modal hidden" onclick="closeIosModal(event)">
     <div class="ios-modal-card">
-      <h3 style="font-family: 'Amiri', serif; font-size: 1.65rem; margin-bottom: 10px;">تثبيت البطاقة على الآيفون</h3>
+      <h3 style="font-family: 'Amiri', serif; font-size: 1.65rem; margin-bottom: 10px;">تثبيت بطاقة خُمره على الآيفون</h3>
       <p style="font-size: 0.9rem; color: var(--roast); line-height: 1.7; margin-bottom: 16px;">
         1. اضغط على زر المشاركة <strong>(⬆️ Share)</strong> في أسفل متصفح Safari.<br>
         2. اختر <strong>إضافة إلى الصفحة الرئيسية (Add to Home Screen)</strong>.<br>
-        3. اضغط <strong>إضافة</strong> لتظهر البطاقة كأيقونة مستقلة.
+        3. اضغط <strong>إضافة</strong> لتظهر بطاقة خُمره كأيقونة مستقلة.
       </p>
       <button class="btn-espresso" onclick="document.getElementById('ios-install-modal').classList.add('hidden')">فهمت</button>
     </div>
   </div>
 
   <!-- ============================================
-       1. بطاقة الزبون الكلاسيكية
+       1. بطاقة الزبون الكلاسيكية — خُمره
        ============================================ -->
   <div id="customer-section" class="vintage-card hidden">
     <div class="card-header">
       <div class="brand-titles">
-        <span class="en-tag">LOYALTY CARD</span>
-        <h1>بطاقة الولاء</h1>
+        <span class="en-tag">KUMRAH • LOYALTY</span>
+        <h1>خُمره</h1>
         <p>اشترِ 7 أكواب واحصل على الثامن مجاناً</p>
       </div>
 
-      <svg class="illustration-cup" viewBox="0 0 130 115">
-        <path d="M58 34 C53 24, 64 18, 57 7" fill="none" stroke="#7b4e34" stroke-width="2" stroke-linecap="round"/>
-        <path d="M70 32 C66 20, 77 14, 70 4" fill="none" stroke="#4e3121" stroke-width="2.2" stroke-linecap="round"/>
-        <path d="M81 35 C78 25, 86 20, 81 11" fill="none" stroke="#7b4e34" stroke-width="1.8" stroke-linecap="round"/>
-        <g transform="translate(104, 22) scale(0.75)" stroke="#7b4e34" stroke-width="1.8" fill="none">
-          <path d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3 Z"/>
-          <circle cx="0" cy="0" r="2" fill="#4e3121"/>
-        </g>
-        <ellipse cx="22" cy="48" rx="6" ry="4" transform="rotate(-30 22 48)" fill="none" stroke="#4e3121" stroke-width="1.8"/>
-        <path d="M18 50 Q22 48 26 46" stroke="#4e3121" stroke-width="1.3"/>
-        <ellipse cx="26" cy="95" rx="7" ry="4.5" transform="rotate(20 26 95)" fill="#7b4e34"/>
-        <ellipse cx="68" cy="92" rx="44" ry="9" fill="#ebe2d5" stroke="#4e3121" stroke-width="2.2"/>
-        <ellipse cx="68" cy="91" rx="32" ry="5" fill="none" stroke="#7b4e34" stroke-width="1.2"/>
-        <path d="M93 52 C110 52, 110 76, 91 76" fill="none" stroke="#4e3121" stroke-width="4.5" stroke-linecap="round"/>
-        <path d="M41 44 H95 L91 74 C89 88, 47 88, 45 74 Z" fill="#f5efe6" stroke="#4e3121" stroke-width="2.3"/>
-        <path d="M76 45 H93 L89 73 C88 83, 76 85, 72 85 C77 77, 77 58, 76 45 Z" fill="#7b4e34" opacity="0.35"/>
-        <ellipse cx="68" cy="44" rx="27" ry="5.5" fill="#4e3121"/>
-        <path d="M52 44 Q68 47 84 44" fill="none" stroke="#ebe2d5" stroke-width="1.2" opacity="0.7"/>
-      </svg>
+      <!-- شعار خُمره الكلاسيكي -->
+      <div class="kumrah-logo-badge" title="خُمره | KUMRAH">
+        <svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+          <g fill="#f4ebd9">
+            <!-- ميم/خُمره المزخرفة في الأعلى -->
+            <path d="M77 12 C83 12, 87 16, 85 22 C83 27, 76 28, 70 28 C66 28, 63 26, 65 23 C67 20, 75 21, 79 18 C81 16, 79 14, 76 14 C73 14, 72 16, 73 18 L69 20 C67 16, 70 12, 77 12 Z"/>
+            <!-- النقطة المعينية -->
+            <polygon points="73,29 80,35 73,41 66,35"/>
+            <!-- الضربة الخطية العلوية المائلة -->
+            <path d="M51 56 C57 49, 72 44, 88 45 C92 45, 93 48, 89 51 C82 56, 65 61, 53 62 C50 62, 49 59, 51 56 Z"/>
+            <!-- القوس المائل والراء/الألف الطويلة -->
+            <path d="M76 54 C84 55, 88 61, 86 68 C84 73, 76 76, 67 76 C62 76, 60 72, 63 69 C66 66, 74 68, 79 65 C81 63, 79 59, 74 58 Z"/>
+            <path d="M84 62 C88 67, 79 84, 59 102 C56 105, 53 103, 55 99 C68 83, 78 69, 80 61 Z"/>
+            <!-- حرف الألف/الهاء السفلية -->
+            <path d="M47 84 C52 83, 56 87, 56 93 L56 107 L50 107 L50 93 C50 89, 47 88, 44 89 C41 90, 41 94, 44 96 L48 98 L45 102 L40 99 C35 96, 36 86, 47 84 Z"/>
+            <!-- خط الزخرفة السفلي -->
+            <rect x="8" y="116" width="124" height="1.4" opacity="0.85"/>
+            <g transform="translate(14, 116.7)">
+              <circle cx="0" cy="-3.5" r="1.4"/><circle cx="0" cy="3.5" r="1.4"/>
+              <circle cx="-3.5" cy="0" r="1.4"/><circle cx="3.5" cy="0" r="1.4"/>
+              <circle cx="-2.5" cy="-2.5" r="1.2"/><circle cx="2.5" cy="-2.5" r="1.2"/>
+              <circle cx="-2.5" cy="2.5" r="1.2"/><circle cx="2.5" cy="2.5" r="1.2"/>
+            </g>
+            <text x="70" y="131" text-anchor="middle" font-family="'Playfair Display', serif" font-size="11.5" font-weight="700" letter-spacing="2.2">KUMRAH</text>
+            <g transform="translate(126, 116.7)">
+              <circle cx="0" cy="-3.5" r="1.4"/><circle cx="0" cy="3.5" r="1.4"/>
+              <circle cx="-3.5" cy="0" r="1.4"/><circle cx="3.5" cy="0" r="1.4"/>
+              <circle cx="-2.5" cy="-2.5" r="1.2"/><circle cx="2.5" cy="-2.5" r="1.2"/>
+              <circle cx="-2.5" cy="2.5" r="1.2"/><circle cx="2.5" cy="2.5" r="1.2"/>
+            </g>
+          </g>
+        </svg>
+      </div>
     </div>
 
     <div id="register-panel" class="hidden">
       <p style="font-size: 0.94rem; color: var(--roast); margin-bottom: 12px;">
-        أهلاً بك في مقهانا. أدخل اسمك ورقمك لتفعيل بطاقتك الكلاسيكية:
+        أهلاً بك في <strong>خُمره</strong>. أدخل اسمك ورقمك لتفعيل بطاقتك الكلاسيكية:
       </p>
       <div class="form-group">
         <input id="input-name" class="classic-input" type="text" placeholder="الاسم الكريم" />
@@ -634,7 +673,7 @@
         <div class="streak-badge" id="ui-streak-badge">ضيف جديد</div>
       </div>
 
-      <div class="grid-caption">BUY 7 GET 1 FREE</div>
+      <div class="grid-caption">KUMRAH • BUY 7 GET 1 FREE</div>
 
       <div class="cups-matrix" id="cups-grid"></div>
 
@@ -645,7 +684,7 @@
 
     <!-- زر حفظ البطاقة كتطبيق (PWA) -->
     <button id="pwa-install-btn" class="pwa-btn" onclick="installPwaApp()">
-      📲 أضف البطاقة إلى الشاشة الرئيسية
+      📲 أضف بطاقة خُمره إلى الشاشة الرئيسية
     </button>
   </div>
 
@@ -653,7 +692,7 @@
        2. شاشة قفل الكاشير برمز PIN
        ============================================ -->
   <div id="pin-section" class="pin-box hidden">
-    <h2 style="font-family: 'Amiri', serif; font-size: 1.85rem; margin-bottom: 6px;">دخول الكاشير</h2>
+    <h2 style="font-family: 'Amiri', serif; font-size: 1.85rem; margin-bottom: 6px;">دخول كاشير خُمره</h2>
     <p style="font-size: 0.88rem; color: var(--roast); margin-bottom: 14px;">أدخل رمز PIN المكوّن من 4 أرقام لفتح السجل</p>
 
     <input id="pin-input" class="classic-input pin-display" type="password" inputmode="numeric" maxlength="4" placeholder="••••" />
@@ -683,7 +722,7 @@
   <div id="cashier-section" class="cashier-desk hidden">
     <div class="desk-header">
       <div>
-        <h2 style="font-family: 'Amiri', serif; font-size: 1.9rem;">سجل ضيوف المقهى</h2>
+        <h2 style="font-family: 'Amiri', serif; font-size: 1.9rem;">سجل ضيوف خُمره</h2>
         <p style="font-size: 0.88rem; color: var(--roast);">الزبائن الذين يمسحون الكود الآن يظهرون في الأعلى تلقائياً</p>
       </div>
       <div class="desk-controls">
@@ -719,9 +758,9 @@
     let isSoundPlaying = false;
     let wantsAutoPlay = false;
 
-    // إعداد PWA Manifest والأيقونة ديناميكياً
+    // إعداد PWA Manifest وأيقونة خُمره ديناميكياً
     (function setupDynamicPwa() {
-      const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="42" fill="#4e3121"/><circle cx="96" cy="96" r="64" fill="#ebe2d5"/><path d="M62 78 H122 L116 124 C115 133, 69 133, 68 124 Z" fill="#f5efe6" stroke="#4e3121" stroke-width="5"/><path d="M122 86 C138 86, 138 112, 119 112" fill="none" stroke="#4e3121" stroke-width="6" stroke-linecap="round"/><path d="M84 62 C80 50, 90 44, 85 34" fill="none" stroke="#7b4e34" stroke-width="4" stroke-linecap="round"/><path d="M102 60 C98 48, 108 42, 103 32" fill="none" stroke="#7b4e34" stroke-width="4" stroke-linecap="round"/></svg>`;
+      const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="42" fill="#7d522b"/><circle cx="96" cy="88" r="56" fill="none" stroke="#f4ebd9" stroke-width="3" opacity="0.35"/><path d="M96 42 C105 42, 110 48, 107 55 C104 61, 94 62, 87 62 L87 55 C93 55, 100 54, 101 49 C101 47, 99 46, 96 46 Z" fill="#f4ebd9"/><path d="M66 86 C75 77, 96 71, 118 72 L114 79 C96 78, 79 83, 71 91 Z" fill="#f4ebd9"/><path d="M109 83 C114 91, 102 114, 76 135 L71 130 C94 111, 105 91, 103 83 Z" fill="#f4ebd9"/><text x="96" y="166" text-anchor="middle" font-family="serif" font-size="18" font-weight="bold" fill="#f4ebd9" letter-spacing="2">KUMRAH</text></svg>`;
       const iconUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(iconSvg);
 
       let appleIcon = document.querySelector('link[rel="apple-touch-icon"]');
@@ -733,12 +772,12 @@
       appleIcon.href = iconUrl;
 
       const manifest = {
-        name: "بطاقة الولاء الكلاسيكية",
-        short_name: "بطاقة الولاء",
+        name: "خُمره | KUMRAH — بطاقة الولاء",
+        short_name: "خُمره",
         start_url: window.location.href.split("?")[0],
         display: "standalone",
-        background_color: "#ebe2d5",
-        theme_color: "#4e3121",
+        background_color: "#7d522b",
+        theme_color: "#7d522b",
         icons: [
           {
             src: iconUrl,
@@ -761,7 +800,7 @@
       e.preventDefault();
       deferredInstallPrompt = e;
       const btn = document.getElementById("pwa-install-btn");
-      if (btn) btn.textContent = "📲 ثبّت البطاقة كتطبيق على شاشتك";
+      if (btn) btn.textContent = "📲 ثبّت بطاقة خُمره كتطبيق على شاشتك";
     });
 
     window.installPwaApp = async function () {
@@ -806,10 +845,10 @@
     }
 
     function getStreakTitle(streak) {
-      if (streak >= 7) return "أسطورة الكافيه 👑";
+      if (streak >= 7) return "أسطورة خُمره 👑";
       if (streak >= 5) return "مدمن إسبريسو ⚡";
       if (streak >= 3) return "صديق الصباح ☀️";
-      return "ضيف الكافيه ☕";
+      return "ضيف خُمره ☕";
     }
 
     function computeNextStreak(currentStreak, lastVisitDate) {
@@ -981,10 +1020,10 @@
 
         div.innerHTML = `
           <svg viewBox="0 0 70 86">
-            <path d="M18 14 H52 L50 9 H20 Z" fill="#f5efe6" stroke="#4e3121" stroke-width="2" stroke-linejoin="round"/>
-            <rect x="14" y="14" width="42" height="5" rx="2" fill="#f5efe6" stroke="#4e3121" stroke-width="2"/>
-            <path d="M17 19 H53 L48 76 C48 78, 22 78, 22 76 Z" fill="#f5efe6" stroke="#4e3121" stroke-width="2" stroke-linejoin="round"/>
-            <path class="cup-sleeve" d="M18.5 34 H51.5 L49.5 58 H20.5 Z" stroke="#4e3121" stroke-width="1.6"/>
+            <path d="M18 14 H52 L50 9 H20 Z" fill="#946338" stroke="#f4ebd9" stroke-width="2" stroke-linejoin="round"/>
+            <rect x="14" y="14" width="42" height="5" rx="2" fill="#946338" stroke="#f4ebd9" stroke-width="2"/>
+            <path d="M17 19 H53 L48 76 C48 78, 22 78, 22 76 Z" fill="#946338" stroke="#f4ebd9" stroke-width="2" stroke-linejoin="round"/>
+            <path class="cup-sleeve" d="M18.5 34 H51.5 L49.5 58 H20.5 Z" stroke="#f4ebd9" stroke-width="1.6"/>
             <text class="cup-num-text" x="35" y="51" text-anchor="middle" font-size="${isFree ? '12.5' : '16'}">
               ${isFree ? 'Free' : i}
             </text>
@@ -996,11 +1035,11 @@
       const statusEl = document.getElementById("ui-status");
       if (stampedCount >= 7) {
         statusEl.innerHTML = `مبروك! كوبك الثامن <span>المجاني</span> جاهز الآن`;
-        statusEl.style.background = "rgba(184, 137, 40, 0.22)";
+        statusEl.style.background = "rgba(230, 184, 76, 0.22)";
       } else {
         const remaining = 7 - stampedCount;
         statusEl.innerHTML = `باقي لك <span>${remaining}</span> ${remaining === 1 ? "كوب" : "أكواب"} للوصول للكوب المجاني`;
-        statusEl.style.background = "rgba(78, 49, 33, 0.08)";
+        statusEl.style.background = "rgba(244, 235, 217, 0.1)";
       }
     }
 
