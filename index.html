@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#7d522b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="خُمره | KUMRAH" />
-  <title>خُمره | KUMRAH — بطاقة الولاء</title>
+  <meta name="apple-mobile-web-app-title" content="KUMRAH" />
+  <title>KUMRAH — بطاقة الولاء</title>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -70,7 +70,7 @@
 
     .brand-titles .en-tag {
       font-family: 'Playfair Display', serif;
-      font-size: 0.74rem;
+      font-size: 0.78rem;
       letter-spacing: 2.5px;
       color: var(--roast);
       text-transform: uppercase;
@@ -78,39 +78,34 @@
       margin-bottom: 6px;
     }
 
-    .brand-titles h1 {
-      font-family: 'Amiri', serif;
-      font-size: 2.3rem;
-      line-height: 1.15;
-      color: var(--espresso);
-      font-weight: 700;
-    }
-
     .brand-titles p {
-      font-size: 0.9rem;
+      font-size: 0.95rem;
       line-height: 1.65;
-      color: var(--roast);
-      margin-top: 8px;
+      color: var(--espresso);
       font-weight: 600;
     }
 
     .kumrah-logo-badge {
-      width: 96px;
+      width: 98px;
       height: 112px;
       flex-shrink: 0;
       background: rgba(244, 235, 217, 0.08);
       border: 1px solid rgba(244, 235, 217, 0.22);
       border-radius: 18px;
-      padding: 10px;
+      padding: 6px;
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
       box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.16);
     }
 
-    .kumrah-logo-badge svg {
+    .kumrah-logo-badge img {
       width: 100%;
       height: 100%;
+      object-fit: cover;
+      border-radius: 13px;
+      display: block;
     }
 
     .member-strip {
@@ -596,43 +591,46 @@
   <!-- نافذة إرشاد آيفون لإضافة البطاقة للشاشة الرئيسية -->
   <div id="ios-install-modal" class="ios-modal hidden" onclick="closeIosModal(event)">
     <div class="ios-modal-card">
-      <h3 style="font-family: 'Amiri', serif; font-size: 1.65rem; margin-bottom: 10px;">تثبيت بطاقة خُمره على الآيفون</h3>
+      <h3 style="font-family: 'Amiri', serif; font-size: 1.65rem; margin-bottom: 10px;">تثبيت البطاقة على الآيفون</h3>
       <p style="font-size: 0.9rem; color: var(--roast); line-height: 1.7; margin-bottom: 16px;">
         1. اضغط على زر المشاركة <strong>(⬆️ Share)</strong> في أسفل متصفح Safari.<br>
         2. اختر <strong>إضافة إلى الصفحة الرئيسية (Add to Home Screen)</strong>.<br>
-        3. اضغط <strong>إضافة</strong> لتظهر بطاقة خُمره كأيقونة مستقلة.
+        3. اضغط <strong>إضافة</strong> لتظهر البطاقة كأيقونة مستقلة.
       </p>
       <button class="btn-espresso" onclick="document.getElementById('ios-install-modal').classList.add('hidden')">فهمت</button>
     </div>
   </div>
 
   <!-- ============================================
-       1. بطاقة الزبون الكلاسيكية — خُمره
+       1. بطاقة الزبون الكلاسيكية
        ============================================ -->
   <div id="customer-section" class="vintage-card hidden">
     <div class="card-header">
       <div class="brand-titles">
         <span class="en-tag">KUMRAH • LOYALTY</span>
-        <h1>خُمره</h1>
         <p>اشترِ 7 أكواب واحصل على الثامن مجاناً</p>
       </div>
 
-      <!-- شعار خُمره الكلاسيكي -->
-      <div class="kumrah-logo-badge" title="خُمره | KUMRAH">
-        <svg viewBox="0 0 110 128" xmlns="http://www.w3.org/2000/svg">
-          <g fill="#f4ebd9">
-            <path d="M58 10 C65 10, 69 15, 67 21 C65 27, 57 28, 50 28 L50 21 C56 21, 62 20, 63 15 C63 13, 61 12, 58 12 Z"/>
-            <polygon points="55,30 62,36 55,42 48,36"/>
-            <path d="M30 58 C37 50, 54 45, 72 46 L68 53 C53 52, 39 57, 33 64 Z"/>
-            <path d="M65 55 C73 63, 61 88, 35 111 L30 106 C54 85, 65 64, 62 56 Z"/>
-          </g>
-        </svg>
+      <!-- شعار خُمره (ضعي ملف الصورة kumrah-logo.jpg بجانب index.html) -->
+      <div class="kumrah-logo-badge" title="KUMRAH">
+        <img
+          id="brand-logo-img"
+          src="./kumrah-logo.jpg"
+          alt="KUMRAH Logo"
+          onerror="this.style.display='none'; document.getElementById('brand-logo-fallback').style.display='flex';"
+        />
+        <div
+          id="brand-logo-fallback"
+          style="display:none; width:100%; height:100%; align-items:center; justify-content:center; flex-direction:column; text-align:center; color:#f4ebd9;"
+        >
+          <span style="font-family:'Playfair Display',serif; font-size:0.85rem; font-weight:700; letter-spacing:2px;">KUMRAH</span>
+        </div>
       </div>
     </div>
 
     <div id="register-panel" class="hidden">
       <p style="font-size: 0.94rem; color: var(--roast); margin-bottom: 12px;">
-        أهلاً بك في <strong>خُمره</strong>. أدخل اسمك ورقمك لتفعيل بطاقتك الكلاسيكية:
+        أهلاً بك في <strong>KUMRAH</strong>. أدخل اسمك ورقمك لتفعيل بطاقتك الكلاسيكية:
       </p>
       <div class="form-group">
         <input id="input-name" class="classic-input" type="text" placeholder="الاسم الكريم" />
@@ -667,7 +665,7 @@
 
     <!-- زر حفظ البطاقة كتطبيق (PWA) -->
     <button id="pwa-install-btn" class="pwa-btn" onclick="installPwaApp()">
-      📲 أضف بطاقة خُمره إلى الشاشة الرئيسية
+      📲 أضف البطاقة إلى الشاشة الرئيسية
     </button>
   </div>
 
@@ -675,7 +673,7 @@
        2. شاشة قفل الكاشير برمز PIN
        ============================================ -->
   <div id="pin-section" class="pin-box hidden">
-    <h2 style="font-family: 'Amiri', serif; font-size: 1.85rem; margin-bottom: 6px;">دخول كاشير خُمره</h2>
+    <h2 style="font-family: 'Amiri', serif; font-size: 1.85rem; margin-bottom: 6px;">دخول الكاشير</h2>
     <p style="font-size: 0.88rem; color: var(--roast); margin-bottom: 14px;">أدخل رمز PIN المكوّن من 4 أرقام لفتح السجل</p>
 
     <input id="pin-input" class="classic-input pin-display" type="password" inputmode="numeric" maxlength="4" placeholder="••••" />
@@ -705,7 +703,7 @@
   <div id="cashier-section" class="cashier-desk hidden">
     <div class="desk-header">
       <div>
-        <h2 style="font-family: 'Amiri', serif; font-size: 1.9rem;">سجل ضيوف خُمره</h2>
+        <h2 style="font-family: 'Amiri', serif; font-size: 1.9rem;">سجل ضيوف المقهى</h2>
         <p style="font-size: 0.88rem; color: var(--roast);">الزبائن الذين يمسحون الكود الآن يظهرون في الأعلى تلقائياً</p>
       </div>
       <div class="desk-controls">
@@ -741,10 +739,9 @@
     let isSoundPlaying = false;
     let wantsAutoPlay = false;
 
-    // إعداد PWA Manifest وأيقونة خُمره ديناميكياً
+    // إعداد PWA Manifest والأيقونة ديناميكياً
     (function setupDynamicPwa() {
-      const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="42" fill="#7d522b"/><circle cx="96" cy="88" r="56" fill="none" stroke="#f4ebd9" stroke-width="3" opacity="0.35"/><path d="M96 42 C105 42, 110 48, 107 55 C104 61, 94 62, 87 62 L87 55 C93 55, 100 54, 101 49 C101 47, 99 46, 96 46 Z" fill="#f4ebd9"/><path d="M66 86 C75 77, 96 71, 118 72 L114 79 C96 78, 79 83, 71 91 Z" fill="#f4ebd9"/><path d="M109 83 C114 91, 102 114, 76 135 L71 130 C94 111, 105 91, 103 83 Z" fill="#f4ebd9"/><text x="96" y="166" text-anchor="middle" font-family="serif" font-size="18" font-weight="bold" fill="#f4ebd9" letter-spacing="2">KUMRAH</text></svg>`;
-      const iconUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(iconSvg);
+      const iconUrl = new URL("./kumrah-logo.jpg", window.location.href).href;
 
       let appleIcon = document.querySelector('link[rel="apple-touch-icon"]');
       if (!appleIcon) {
@@ -755,8 +752,8 @@
       appleIcon.href = iconUrl;
 
       const manifest = {
-        name: "خُمره | KUMRAH — بطاقة الولاء",
-        short_name: "خُمره",
+        name: "KUMRAH — بطاقة الولاء",
+        short_name: "KUMRAH",
         start_url: window.location.href.split("?")[0],
         display: "standalone",
         background_color: "#7d522b",
@@ -765,7 +762,7 @@
           {
             src: iconUrl,
             sizes: "192x192",
-            type: "image/svg+xml",
+            type: "image/jpeg",
             purpose: "any maskable"
           }
         ]
@@ -783,7 +780,7 @@
       e.preventDefault();
       deferredInstallPrompt = e;
       const btn = document.getElementById("pwa-install-btn");
-      if (btn) btn.textContent = "📲 ثبّت بطاقة خُمره كتطبيق على شاشتك";
+      if (btn) btn.textContent = "📲 ثبّت البطاقة كتطبيق على شاشتك";
     });
 
     window.installPwaApp = async function () {
@@ -828,10 +825,10 @@
     }
 
     function getStreakTitle(streak) {
-      if (streak >= 7) return "أسطورة خُمره 👑";
+      if (streak >= 7) return "أسطورة الكافيه 👑";
       if (streak >= 5) return "مدمن إسبريسو ⚡";
       if (streak >= 3) return "صديق الصباح ☀️";
-      return "ضيف خُمره ☕";
+      return "ضيف الكافيه ☕";
     }
 
     function computeNextStreak(currentStreak, lastVisitDate) {
